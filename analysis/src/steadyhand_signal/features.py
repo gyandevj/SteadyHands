@@ -91,7 +91,11 @@ def extract_features(
     if peak_idx < len(psd_sum) - 1:
         peak_window_indices.add(peak_idx + 1)
 
-    peak_window_power = sum(psd_sum[i] * df for i in peak_window_indices)
+    peak_window_power = sum(
+        psd_sum[i] * df
+        for i in peak_window_indices
+        if band_min_hz <= freqs[i] <= band_max_hz
+    )
     peak_concentration = (
         round(min(1.0, peak_window_power / band_power), 4)
         if band_power > 1e-12
